@@ -1,7 +1,7 @@
 [project]
 name = "asteroids"
 version = "0.1.0"
-description = "Add your description here"
+description = "A clone of the classic Asteroids game built with Pygame for the Boot.dev curriculum for practicing OOP concepts"
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
