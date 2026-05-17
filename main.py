@@ -39,8 +39,12 @@ def main():
         for asteroid in asteroids:
             if asteroid.collides_with(player):
                 log_event("player_hit")
-                print ("Game over!")
-                sys.exit()
+                if player.lives > 1:
+                    player.respawn()
+                    asteroid_field.clear_respawn_zone(asteroids)
+                else:
+                    print ("Game over!")
+                    sys.exit()
 
             for shot in shots:
                 if asteroid.collides_with(shot):
@@ -48,12 +52,13 @@ def main():
                     asteroid.split()
                     shot.kill()
 
-
         screen.fill("black")
 
         for drawables in drawable:
             drawables.draw(screen)
             
+        player.draw_lives(screen)
+        
         pygame.display.flip()
         
         # limit the frametare to 60 FPS

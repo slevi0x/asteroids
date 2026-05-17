@@ -6,7 +6,9 @@ from constants import (
     PLAYER_TURN_SPEED, 
     PLAYER_SPEED,
     PLAYER_SHOOT_SPEED,
-    PLAYER_SHOOT_COOLDOWN_SECONDS
+    PLAYER_SHOOT_COOLDOWN_SECONDS,
+    SCREEN_WIDTH,
+    SCREEN_HEIGHT
 )
 from shot import Shot
 
@@ -15,6 +17,7 @@ class Player(CircleShape):
         super().__init__(x, y, PLAYER_RADIUS)
         self.rotation = 0
         self.shot_cooldown_timer = 0
+        self.lives = 3
         
     def triangle(self):
         forward = pygame.Vector2(0, 1).rotate(self.rotation)
@@ -58,6 +61,22 @@ class Player(CircleShape):
         self.shot_cooldown_timer = PLAYER_SHOOT_COOLDOWN_SECONDS
         shot = Shot(self.position.x, self.position.y)
         shot.velocity = pygame.Vector2(0, 1).rotate(self.rotation) * PLAYER_SHOOT_SPEED
+
+    def respawn(self):
+        self.lives -= 1
+        self.position = pygame.Vector2(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
+        self.velocity = pygame.Vector2(0, 0)
+
+    def draw_lives(self, screen):
+        for i in range(self.lives):
+            x = SCREEN_WIDTH - 30 - (i * 30)
+            y = 30
+            nodes = [
+                (x, y + 10),
+                (x - 7, y - 10),
+                (x + 7, y - 10)
+                ]
+            pygame.draw.polygon(screen, "white", nodes, 2)
 
             
          
